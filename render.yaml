@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: gemini-feedback
+    runtime: python
+    plan: free
+    buildCommand: "echo 'No dependencies to install'"
+    startCommand: python project_gemini_.py
+    envVars:
+      - key: GEMINI_ADMIN_PASSWORD
+        sync: false

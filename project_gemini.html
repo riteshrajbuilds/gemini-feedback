@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI Feedback</title>
+  <link rel="stylesheet" href="style_gemini.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">✨ Gemini AI</div>
+    <nav class="nav">
+      <a href="project_gemini.html">Home</a>
+      <a href="admin_gemini.html">Admin Panel</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Google AI Feedback</p>
+        <h1>Your feedback shapes the future of AI.</h1>
+        <p class="lead">
+          Share how Gemini AI helps you, what works best, and where it can improve.
+        </p>
+      </div>
+
+      <div class="form-card">
+        <h2>Write your feedback</h2>
+        <form id="feedbackForm">
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email" required />
+          </div>
+
+          <div class="field">
+            <label for="useCase">Primary Use Case</label>
+            <select id="useCase" name="useCase" required>
+              <option value="">Select an option</option>
+              <option>Writing and content generation</option>
+              <option>Learning and research</option>
+              <option>Programming and coding</option>
+              <option>Creative ideas and brainstorming</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>How satisfied are you?</label>
+            <div class="rating-row">
+              <label class="rating-option"><input type="radio" name="rating" value="5" checked /> 5</label>
+              <label class="rating-option"><input type="radio" name="rating" value="4" /> 4</label>
+              <label class="rating-option"><input type="radio" name="rating" value="3" /> 3</label>
+              <label class="rating-option"><input type="radio" name="rating" value="2" /> 2</label>
+              <label class="rating-option"><input type="radio" name="rating" value="1" /> 1</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>What do you like most?</label>
+            <div class="feature-row">
+              <label class="feature-option"><input type="checkbox" name="feature" value="Accuracy" /> Accuracy</label>
+              <label class="feature-option"><input type="checkbox" name="feature" value="Speed" /> Speed</label>
+              <label class="feature-option"><input type="checkbox" name="feature" value="Creativity" />
+                Creativity</label>
+              <label class="feature-option"><input type="checkbox" name="feature" value="Ease of use" /> Ease of
+                use</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">Your Feedback</label>
+            <textarea id="message" name="message" placeholder="Tell us what you liked or what should improve..."
+              required></textarea>
+          </div>
+
+          <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="successMessage" class="success" role="status"></div>
+        <div id="feedbackError" class="form-status error" role="alert"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script_gemini.js"></script>
+</body>
+
+</html>

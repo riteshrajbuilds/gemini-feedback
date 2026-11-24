@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini AI Admin</title>
+  <link rel="stylesheet" href="style_gemini.css" />
+</head>
+
+<body class="admin-body">
+  <header class="topbar">
+    <div class="brand">✨ Gemini AI</div>
+    <nav class="nav">
+      <a href="project_gemini.html">Home</a>
+      <a href="admin_gemini.html">Admin Panel</a>
+    </nav>
+  </header>
+
+  <main class="admin-page">
+    <section id="loginPanel" class="login-card">
+      <p class="eyebrow">Private access</p>
+      <h1>Admin login</h1>
+      <p class="lead">Sign in to view and manage feedback submissions.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="adminPassword">Admin password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button type="submit">Sign in</button>
+      </form>
+      <div id="loginStatus" class="form-status" role="status"></div>
+    </section>
+
+    <div id="adminDashboard" hidden>
+      <section class="admin-header">
+        <div>
+          <p class="eyebrow">Admin Dashboard</p>
+          <h1>Feedback Overview</h1>
+        </div>
+        <div class="admin-actions">
+          <button id="logoutButton" class="secondary-btn" type="button">Sign out</button>
+          <button id="clearData" class="danger-btn" type="button">Clear All</button>
+        </div>
+      </section>
+
+      <section class="admin-toolbar">
+        <div class="toolbar-field search-field">
+          <label for="feedbackSearch">Search feedback</label>
+          <input id="feedbackSearch" type="search" placeholder="Name, email, keyword..." />
+        </div>
+
+        <div class="toolbar-field">
+          <label for="ratingFilter">Minimum rating</label>
+          <select id="ratingFilter">
+            <option value="all">All ratings</option>
+            <option value="5">5 stars</option>
+            <option value="4">4 stars and above</option>
+            <option value="3">3 stars and above</option>
+            <option value="2">2 stars and above</option>
+            <option value="1">1 star and above</option>
+          </select>
+        </div>
+
+        <button id="exportCsv" class="secondary-btn" type="button">Export CSV</button>
+      </section>
+
+      <section class="summary-grid">
+        <div class="summary-card">
+          <span>Total Feedback</span>
+          <strong id="totalFeedback">0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Average Rating</span>
+          <strong id="averageRating">0.0</strong>
+        </div>
+        <div class="summary-card">
+          <span>Latest Entry</span>
+          <strong id="latestEntry">--</strong>
+        </div>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-header">
+          <h2>Rating breakdown</h2>
+          <span id="chartSummary">0 ratings</span>
+        </div>
+        <div id="ratingChart" class="rating-chart" aria-live="polite"></div>
+      </section>
+
+      <section class="table-card">
+        <h2>Recent submissions</h2>
+        <div id="feedbackList" class="feedback-list"></div>
+      </section>
+    </div>
+    <div id="adminError" class="form-status error" role="alert"></div>
+  </main>
+
+  <script src="script_gemini.js"></script>
+</body>
+
+</html>
